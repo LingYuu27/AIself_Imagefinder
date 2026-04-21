@@ -1,0 +1,8 @@
+# Chrome Extension files
+*.log
+.DS_Store
+node_modules/
+.vscode/
+.idea/
+*.crx
+*.pem

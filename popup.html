@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Inspiration Engine</title>
+    <style>
+        body { width: 450px; font-family: sans-serif; padding: 15px; background: #f9f9f9; }
+        h1 { font-size: 1.4em; margin-top: 0; text-align: center; color: #333; }
+        .panel { padding: 15px; border-radius: 8px; margin-bottom: 15px; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .hidden { display: none; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #555; }
+        .input-group { margin-bottom: 15px; }
+        input[type="text"] { width: 95%; padding: 10px; border-radius: 4px; border: 1px solid #ccc; }
+        select { padding: 10px; border-radius: 4px; border: 1px solid #ccc; }
+        button { width: 100%; padding: 12px; font-size: 1.1em; cursor: pointer; border: none; border-radius: 4px; color: white; transition: background-color 0.2s; }
+        #start-btn { background-color: #007BFF; }
+        #start-btn:hover { background-color: #0056b3; }
+        
+        /* Decision Panel Styles */
+        #decision-panel h2 { font-size: 1.1em; color: #333; border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 15px; }
+        .decision-option { padding: 15px; border: 1px solid #e0e0e0; border-radius: 6px; margin-bottom: 15px; }
+        .decision-option button { font-size: 1em; }
+        #resume-btn { background-color: #28a745; }
+        #resume-btn:hover { background-color: #218838; }
+        #start-reco-btn { background-color: #fd7e14; }
+        #start-reco-btn:hover { background-color: #c6620f; }
+        #reset-btn { background-color: #f44336; margin-top: 15px; }
+        #reset-btn:hover { background-color: #d32f2f; }
+
+        /* Recommendations List */
+        #recommendations-list { max-height: 150px; overflow-y: auto; border: 1px solid #eee; padding: 10px; margin-top: 10px; border-radius: 4px; }
+        .reco-item { display: block; margin-bottom: 8px; }
+        .reco-item input { margin-right: 8px; }
+
+        /* Status Panel */
+        #status-panel { text-align: center; }
+        #status-text { font-weight: bold; }
+        #progress-bar-container { background: #e9ecef; border-radius: .25rem; height: 1.2rem; margin-top: 10px; }
+        #progress-bar { background-color: #007bff; height: 100%; width: 0%; border-radius: .25rem; text-align: center; color: white; line-height: 1.2rem; font-size: 0.8em; transition: width 0.3s ease; }
+
+    </style>
+</head>
+<body>
+    <h1>Inspiration Engine</h1>
+
+    <!-- Panel 1: Search (for IDLE state) -->
+    <div id="search-panel" class="panel">
+        <div class="input-group">
+            <label for="keyword-input">Enter a "Seed" Keyword:</label>
+            <input type="text" id="keyword-input" placeholder="e.g., Cyberpunk City, Ancient Forest...">
+        </div>
+        <div class="input-group">
+            <label for="batch-size-select">Initial Sample Size:</label>
+            <select id="batch-size-select">
+                <option value="10" selected>10 (Quick Test)</option>
+                <option value="50">50 (Standard)</option>
+                <option value="100">100 (Deep Dive)</option>
+                <option value="500">500 (Exhaustive)</option>
+            </select>
+        </div>
+        <button id="start-btn">Start Search</button>
+    </div>
+
+    <!-- Panel 2: Decision (for WAITING_FOR_DECISION state) -->
+    <div id="decision-panel" class="panel hidden">
+        <h2>Batch Complete! Choose your next step:</h2>
+        
+        <!-- Option A: Continue Current Keyword -->
+        <div class="decision-option">
+            <label for="resume-size-select">A. Continue digging for "<span id="current-keyword-display"></span>":</label>
+            <select id="resume-size-select">
+                <option value="50" selected>+50 more</option>
+                <option value="100">+100 more</option>
+                <option value="500">+500 more</option>
+            </select>
+            <button id="resume-btn" style="margin-top: 10px;">Resume Current Keyword</button>
+        </div>
+
+        <!-- Option B: Keyword Recommendations -->
+        <div class="decision-option">
+            <label for="reco-batch-size-select">B. Branch out with new ideas:</label>
+            <div id="recommendations-list">
+                <!-- Recommendation checkboxes will be injected here -->
+            </div>
+            <select id="reco-batch-size-select" style="margin-top: 10px;">
+                <option value="10">10 each (Quick Test)</option>
+                <option value="50" selected>50 each (Standard)</option>
+                <option value="100">100 each (Deep Dive)</option>
+                <option value="500">500 each (Exhaustive)</option>
+            </select>
+            <button id="start-reco-btn" style="margin-top: 10px;">Start Selected Keywords</button>
+        </div>
+
+        <button id="reset-btn">Start Over (New Keyword)</button>
+    </div>
+
+    <!-- General Status Display -->
+    <div id="status-panel" class="panel">
+        <div><strong>Status:</strong> <span id="status-text">Initializing...</span></div>
+        <div id="progress-bar-container">
+            <div id="progress-bar">0%</div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
